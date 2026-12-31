@@ -1,9 +1,11 @@
 import 'package:aahar/modules/custormer%20screen/controller/onboarding_controller.dart';
+import 'package:aahar/modules/custormer%20screen/screens/login_screen.dart';
 import 'package:aahar/modules/custormer%20screen/screens/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
+
 
 import 'package:aahar/theme/app_colours.dart';
 
@@ -26,9 +28,9 @@ class OnboardingScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {
-                    // Login navigation will be added later
-                  },
+                 onPressed: () {
+  controller.skipOnboarding();
+},
                   child: Text(
                     'Skip',
                     style: GoogleFonts.dmSans(
@@ -108,7 +110,7 @@ class OnboardingScreen extends StatelessWidget {
                     if (!controller.isLastPage) {
                       controller.nextPage();
                     } else {
-                      // Get Started action will be added later
+                      Get.off(()=>LoginScreen());
                     }
                   },
                   child: Obx(

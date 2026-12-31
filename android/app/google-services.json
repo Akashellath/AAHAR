@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1016617638614",
+    "project_id": "aahar-0367",
+    "storage_bucket": "aahar-0367.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1016617638614:android:c7c04ca885295b21a5c777",
+        "android_client_info": {
+          "package_name": "com.example.aahar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1UsRDUL74t-fPGQ5Q2vF02ktNZU6w3bI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

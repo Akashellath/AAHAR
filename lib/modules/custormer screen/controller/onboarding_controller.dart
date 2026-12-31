@@ -24,6 +24,13 @@ void nextPage() {
 }
   // Checks whether the user is on the last page
   bool get isLastPage => currentPage.value == 2;
+  void skipOnboarding() {
+  pageController.animateToPage(
+    2,
+    duration: const Duration(milliseconds: 300),
+    curve: Curves.easeInOut,
+  );
+}
 
   @override
   void onClose() {
