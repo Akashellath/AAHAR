@@ -6,20 +6,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustomAppBar extends StatelessWidget
     implements PreferredSizeWidget {
 
-  // AppBar title
   final String title;
-
-  // Show or hide back button
   final bool showBackButton;
-
-  // Optional action icons on the right side
   final List<Widget>? actions;
+  final Widget? leading;
+  final bool centerTitle;
 
   const CustomAppBar({
     super.key,
     required this.title,
     this.showBackButton = true,
     this.actions,
+    this.leading,
+    this.centerTitle = true,
   });
 
   @override
@@ -33,15 +32,18 @@ class CustomAppBar extends StatelessWidget
         ),
       ),
 
-      centerTitle: true,
+      centerTitle: centerTitle,
 
       backgroundColor: AppColors.primary,
       foregroundColor: AppColors.white,
 
       automaticallyImplyLeading: showBackButton,
 
-      // Optional action buttons
+      leading: leading,
+
       actions: actions,
+
+      elevation: 0,
     );
   }
 

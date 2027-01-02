@@ -1,5 +1,6 @@
 
 import 'package:aahar/modules/custormer%20screen/login_screen.dart';
+import 'package:aahar/modules/custormer%20screen/screens/customer_main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -109,7 +110,7 @@ print('USER NAME: ${_auth.currentUser?.displayName}');
 print('USER EMAIL: ${_auth.currentUser?.email}');
     
     
- Get.offAll(() => LoginScreen());
+ Get.offAll(() => CustomerMainScreen());
 
 Get.snackbar(
   'Success',
