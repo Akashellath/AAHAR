@@ -1,9 +1,8 @@
-
 import 'package:aahar/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
+import 'package:aahar/modules/custormer%20screen/controller/cart_controller.dart';
 import '../controller/food_details_controller.dart';
 
 class FoodDetailsScreen extends StatelessWidget {
@@ -20,14 +19,14 @@ class FoodDetailsScreen extends StatelessWidget {
     required this.description,
   });
 
-  final FoodDetailsController controller =
-      Get.put(FoodDetailsController());
+  final FoodDetailsController controller = Get.put(FoodDetailsController());
 
+  final CartController cartController = Get.find<CartController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:AppColors.cream,
+      backgroundColor: AppColors.cream,
 
       appBar: AppBar(
         title: const Text('Food Details'),
@@ -41,7 +40,6 @@ class FoodDetailsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             // Food Image
             ClipRRect(
               borderRadius: BorderRadius.circular(20.r),
@@ -108,7 +106,7 @@ class FoodDetailsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.bold,
-                color:AppColors.darkBrown,
+                color: AppColors.darkBrown,
               ),
             ),
 
@@ -116,12 +114,11 @@ class FoodDetailsScreen extends StatelessWidget {
 
             Row(
               children: [
-
                 // Decrease Button
                 IconButton(
                   onPressed: controller.decreaseQuantity,
                   icon: const Icon(Icons.remove),
-                  color:AppColors.primary,
+                  color: AppColors.primary,
                 ),
 
                 // Quantity
@@ -152,6 +149,13 @@ class FoodDetailsScreen extends StatelessWidget {
               height: 50.h,
               child: ElevatedButton(
                 onPressed: () {
+                  cartController.addToCart(
+                    image: image,
+                    name: name,
+                    price: price,
+                    quantity: controller.quantity.value,
+                  );
+
                   Get.snackbar(
                     'AAHAR',
                     '$name added to cart!',
