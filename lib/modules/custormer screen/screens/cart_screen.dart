@@ -1,5 +1,5 @@
-
 import 'package:aahar/modules/custormer%20screen/controller/cart_controller.dart';
+import 'package:aahar/modules/custormer%20screen/screens/checkout_screen.dart';
 import 'package:aahar/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,14 +17,11 @@ class CartScreen extends StatelessWidget {
 
       body: Obx(() {
         if (controller.cartItems.isEmpty) {
-          return const Center(
-            child: Text('Your cart is empty'),
-          );
+          return const Center(child: Text('Your cart is empty'));
         }
 
         return Column(
           children: [
-
             // Cart Items
             Expanded(
               child: ListView.builder(
@@ -44,7 +41,6 @@ class CartScreen extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-
                         // Food Image
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10.r),
@@ -63,7 +59,6 @@ class CartScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-
                               Text(
                                 item.name,
                                 style: TextStyle(
@@ -89,7 +84,6 @@ class CartScreen extends StatelessWidget {
                               // Quantity Controls
                               Row(
                                 children: [
-
                                   IconButton(
                                     onPressed: () {
                                       controller.decreaseCartQuantity(index);
@@ -113,9 +107,7 @@ class CartScreen extends StatelessWidget {
                                       item.quantity++;
                                       controller.cartItems.refresh();
                                     },
-                                    icon: const Icon(
-                                      Icons.add_circle_outline,
-                                    ),
+                                    icon: const Icon(Icons.add_circle_outline),
                                     color: AppColors.primary,
                                   ),
                                 ],
@@ -146,9 +138,7 @@ class CartScreen extends StatelessWidget {
               padding: EdgeInsets.all(20.w),
               decoration: BoxDecoration(
                 color: AppColors.white,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(20.r),
-                ),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.05),
@@ -159,20 +149,13 @@ class CartScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-
                   // Subtotal
-                  _priceRow(
-                    'Subtotal',
-                    controller.totalPrice,
-                  ),
+                  _priceRow('Subtotal', controller.totalPrice),
 
                   SizedBox(height: 10.h),
 
                   // Delivery Fee
-                  _priceRow(
-                    'Delivery Fee',
-                    controller.deliveryFee,
-                  ),
+                  _priceRow('Delivery Fee', controller.deliveryFee),
 
                   Divider(height: 25.h),
 
@@ -191,11 +174,7 @@ class CartScreen extends StatelessWidget {
                     height: 50.h,
                     child: ElevatedButton(
                       onPressed: () {
-                        Get.snackbar(
-                          'AAHAR',
-                          'Checkout coming soon!',
-                          snackPosition: SnackPosition.BOTTOM,
-                        );
+                        Get.to(() => CheckoutScreen());
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
@@ -223,22 +202,15 @@ class CartScreen extends StatelessWidget {
   }
 
   // Price Row Helper
-  Widget _priceRow(
-    String title,
-    double amount, {
-    bool isTotal = false,
-  }) {
+  Widget _priceRow(String title, double amount, {bool isTotal = false}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-
         Text(
           title,
           style: TextStyle(
             fontSize: isTotal ? 18.sp : 15.sp,
-            fontWeight: isTotal
-                ? FontWeight.bold
-                : FontWeight.normal,
+            fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
             color: AppColors.darkBrown,
           ),
         ),
@@ -248,9 +220,7 @@ class CartScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: isTotal ? 18.sp : 15.sp,
             fontWeight: FontWeight.bold,
-            color: isTotal
-                ? AppColors.primary
-                : AppColors.darkBrown,
+            color: isTotal ? AppColors.primary : AppColors.darkBrown,
           ),
         ),
       ],
